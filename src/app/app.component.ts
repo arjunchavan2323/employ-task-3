@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,24 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'employ-task-3';
+
+@ViewChild('employform') employform!:NgForm
+
+leavearr=[
+ " Maternity",
+"Paternity",
+"Bereavement",
+"Compensatory",
+"Study",
+"Unpaid",
+"Sabbatical",
+]
+
+  onsubnmit(){
+   if(this.employform.invalid){
+    this.employform.control.markAllAsTouched()
+   }else{
+    this.employform.reset()
+   }
+  }
 }
